@@ -33,10 +33,6 @@
     <link href="https://fonts.googleapis.com/css?family=Fredoka+One|Open+Sans&display=swap" rel="stylesheet">
 
 	<title>ChatBlocks - Twitch Chat Bots with Blocks!</title>
-	<script src="web/blockly_compressed.js"></script>
-	<script src="web/blocks_compressed.js"></script>
-	<script src="web/javascript_compressed.js"></script>
-	<script src="web/msg/js/en.js"></script>
 	<script src="https://use.fontawesome.com/7ccab66fd7.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/comfytwitch@latest/web/comfytwitch.min.js"></script>
     <style>
@@ -185,9 +181,7 @@
 				<block type="twitch_oncommand"></block>
     		    <block type="twitch_onchat"></block>
                 <block type="twitch_onwhisper"></block>
-                <block type="twitch_onhost"></block>
                 <block type="twitch_onraid"></block>
-                <block type="twitch_onreward"></block>
                 <block type="twitch_oncheer"></block>
                 <block type="twitch_onsub"></block>
                 <block type="twitch_onresub"></block>
@@ -199,9 +193,6 @@
                 <block type="twitch_user_id"></block>
                 <block type="twitch_user_color"></block>
 				<block type="twitch_message"></block>
-                <block type="twitch_reward_name"></block>
-				<block type="twitch_reward_id"></block>
-                <block type="twitch_reward_cost"></block>
 				<block type="twitch_viewer_count"></block>
 				<block type="twitch_bits_count"></block>
 				<block type="twitch_is_sub_prime"></block>
@@ -221,7 +212,6 @@
 				<block type="twitch_is_subscriber"></block>
 				<block type="twitch_is_founder"></block>
 				<block type="twitch_is_highlighted"></block>
-				<block type="twitch_is_reward"></block>
                 <block type="twitch_user_lookup_id"></block>
                 <block type="twitch_user_teams"></block>
                 <block type="twitch_user_lookup_channel"></block>
@@ -626,18 +616,16 @@
 		<br/>
         <a href="https://developers.google.com/blockly" target="_blank"><img class="float-right" src="https://developers.google.com/blockly/images/logos/logo_built_on_knockout.png" height="28px" /></a>
 	</div>
-		<script src="web/field-slider/index.js"></script>
-		<script src="web/chatblocks.js"></script>
-		<script src="web/DragandDrop.js"></script>
+		<script type="module" src="./web/chatblocks.ts"></script>
     <!-- Optional JavaScript -->
 		<!-- jQuery first, then Popper.js, then Bootstrap JS -->
     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.0/dist/umd/popper.min.js" integrity="sha384-Q6E9RHvbIyZFJoft+2mJbHaEWldlvI9IOYy5n3zV9zzTtmI3UksdQRVvoxMfooAo" crossorigin="anonymous"></script>
     <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/js/bootstrap.min.js" integrity="sha384-OgVRvuATP1z7JjHLkuOU7Xw704+h835Lr+6QL9UvYjZE3Ipu6Tp75j7Bh/kR0JKI" crossorigin="anonymous"></script>
     <script>
-        // const clientId = "xrxinjwucvs83rf1b6lxq758yslj3c";
+        const clientId = "xrxinjwucvs83rf1b6lxq758yslj3c";
         const baseUrl = window.location.origin + window.location.pathname;
-        const cb_scopes = [ "user:read:email", "chat:read", "chat:edit", "channel:moderate", "whispers:read", "whispers:edit", "channel:read:redemptions" ];
+        const cb_scopes = [ "user:read:email", "chat:read", "chat:edit", "channel:moderate", "whispers:read", "whispers:edit" ];
 
         ComfyTwitch.Check()
         .then( async result => {

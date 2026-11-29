@@ -2,8 +2,12 @@
   "name": "chatblocks",
   "version": "1.0.0",
   "description": "Build a Twitch Chatbot Using Blocks!",
-  "main": "index.js",
+  "main": "index.ts",
+  "type": "module",
   "scripts": {
+    "start": "bun run index.ts",
+    "dev": "bun --hot index.ts",
+    "check": "bun check",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -33,6 +37,12 @@
   },
   "homepage": "https://github.com/instafluff/ChatBlocks#readme",
   "dependencies": {
-    "webwebweb": "^1.4.0"
+    "@blockly/field-slider": "^13.5.0",
+    "blockly": "^13.5.0",
+    "tmi.js": "^1.8.5"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.5",
+    "@types/tmi.js": "^1.8.6"
   }
 }
